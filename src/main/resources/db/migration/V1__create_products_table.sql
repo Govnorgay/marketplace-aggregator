@@ -4,8 +4,6 @@
 -- Автор: MarketplaceAggregator
 -- Дата: 2026-01-28
 -- ========================================
-CREATE TYPE marketplace_enum AS ENUM ('OZON', 'WILDBERRIES', 'YANDEX_MARKET');
-
 -- Создание таблицы products
 CREATE TABLE products (
     -- Первичный ключ (автоинкремент через SERIAL = BIGINT + SEQUENCE)
@@ -17,8 +15,8 @@ CREATE TABLE products (
     -- ID товара на маркетплейсе (обязательное поле)
                           external_id VARCHAR(255) NOT NULL,
 
-    -- Название маркетплейса (используем enum для строгой типизации)
-                          marketplace marketplace_enum NOT NULL,
+    -- Название маркетплейса
+                          marketplace VARCHAR(50) NOT NULL,
 
     -- URL страницы товара на маркетплейсе (обязательное поле)
                           url TEXT NOT NULL,
